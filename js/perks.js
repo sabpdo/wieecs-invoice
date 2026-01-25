@@ -1,13 +1,14 @@
 var tiers = { Bronze: 4, Silver: 5, Gold: 6 };
+var currentYear = new Date().getFullYear();
 var perks = [
   [
     "ITEM",
     "sponsor",
     "root",
-    "WiEECS 2025 Sponsor",
-    "WiEECS 2025 Bronze Sponsor",
-    "WiEECS 2025 Silver Sponsor",
-    "WiEECS 2025 Gold Sponsor",
+    "WiEECS " + currentYear + " Sponsor",
+    "WiEECS " + currentYear + " Bronze Sponsor",
+    "WiEECS " + currentYear + " Silver Sponsor",
+    "WiEECS " + currentYear + " Gold Sponsor",
   ],
   [
     "ITEMPRICE",

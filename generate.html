@@ -1,7 +1,10 @@
 <html>
 
 <head>
-  <title>MIT Women in EECS 2025 Sponsorship Invoice</title>
+  <title>MIT Women in EECS Sponsorship Invoice</title>
+  <script>
+    document.title = "MIT Women in EECS " + new Date().getFullYear() + " Sponsorship Invoice";
+  </script>
   <link href="https://fonts.googleapis.com/css?family=Karla" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css?family=Quicksand" rel="stylesheet">
   <link rel="stylesheet" href="css/jquery-ui.min.css">
@@ -10,6 +13,25 @@
   <script src="js/jquery-ui.min.js"></script>
   <script src="js/moment.min.js"></script>
   <script src="js/perks.js"></script>
+  <script>
+    // Update all year references dynamically
+    $(document).ready(function() {
+      var currentYear = new Date().getFullYear();
+      // Update year span
+      $(".year").text(currentYear);
+      // Update dates
+      $(".date").each(function() {
+        var text = $(this).text();
+        if (text.trim() && !text.includes(currentYear)) {
+          $(this).text(text + currentYear);
+        }
+      });
+      // Update WiEECS year references
+      $(".wieecs-year").text("WiEECS " + currentYear);
+      // Update thank you message
+      $(".thanks-text").text("Thank you for sponsoring WiEECS " + currentYear);
+    });
+  </script>
 </head>
 
 <body>
@@ -24,16 +46,16 @@
     <div class="black-bars"></div>
     <div class="title">
       <a href="https://womenineecs.mit.edu/">
-        MIT Women in EECS <span class="year">2025</span>
+        MIT Women in EECS <span class="year"></span>
       </a>
       <br>
     </div>
     <div class="invoice-container">
       <div class="header">
-        <span class="invoice-num">25xx</span> //
-        <span class="date">June xx, 2025</span> //
+        <span class="invoice-num"></span> //
+        <span class="date">June xx, </span> //
         <span><span class="tier">Tier</span> Sponsorship Invoice</span> //
-        <span>WiEECS 2025</span>
+        <span class="wieecs-year">WiEECS </span>
       </div>
 
       <div class="stripe"></div>
@@ -50,7 +72,7 @@
           </tr>
           <tr>
             <td class="tbl-label">DATE</td>
-            <td class="tbl-info"><span class="date">June xx, 2025</span></td>
+            <td class="tbl-info"><span class="date">June xx, </span></td>
           </tr>
         </table>
         <table class="info-table right">
@@ -122,7 +144,7 @@
 
       <div class="end">
         <div class="thanks">
-          Thank you for sponsoring WiEECS 2025!
+          Thank you for sponsoring WiEECS <script>document.write(new Date().getFullYear())</script>!
         </div>
       </div>
     </div>
