@@ -1,4 +1,4 @@
-var YEAR = "25";
+var YEAR = new Date().getFullYear().toString().slice(-2); // Dynamically get last 2 digits of current year
 
 $("wieecs-year").val(YEAR);
 // prettier-ignore
@@ -14,15 +14,16 @@ fields = [
 ];
 // for indexing into perks in GenerateJSON who tf made this wack--
 var tiers = { Bronze: 4, Silver: 5, Gold: 6 };
+var currentYear = new Date().getFullYear();
 var perks = [
   [
     "ITEM",
     "sponsor",
     "root",
-    "WiEECS 2025 Sponsor",
-    "WiEECS 2025 Bronze Sponsor",
-    "WiEECS 2025 Silver Sponsor",
-    "WiEECS 2025 Gold Sponsor",
+    "WiEECS " + currentYear + " Sponsor",
+    "WiEECS " + currentYear + " Bronze Sponsor",
+    "WiEECS " + currentYear + " Silver Sponsor",
+    "WiEECS " + currentYear + " Gold Sponsor",
   ],
   [
     "ITEMPRICE",
@@ -93,7 +94,7 @@ var perks = [
 //TIRED ME DONT MESS WITH THIS I THINK ITS FINE
 function generatePerks() {
   // TYPE,SHORTNAME,PARENT,DEFAULT,Bronze,Silver,Gold,Platinum,Diamond, values (optional)
-  YEAR = "25";
+  YEAR = new Date().getFullYear().toString().slice(-2); // Dynamically get last 2 digits of current year
   var placer = $("#perks1");
   for (var i = 0; i < perks.length; i++) {
     // perk: ITEM, SUBITEM, ITEMPRICE, and now introducing SUBITEMVALUE yayyy
@@ -354,12 +355,19 @@ function updatePerks(tierFormElement) {
 $(document).ready(function () {
   generatePerks(); //populate perks based on list in this JS file
   //update index.asdf for the new year hell yeah
-  document.title += YEAR;
+  document.title = "MIT Women in EECS " + new Date().getFullYear();
   $("wieecs-year").val(YEAR);
+
+  if ($("#invoice-num-form").val() === "") {
+    $("#invoice-num-form").val(YEAR + "xx");
+  }
   // initialize datepicker
   $("#deadline-form").datepicker({
     dateFormat: "MM d, yy",
   });
+  if ($("#deadline-form").val() === "") {
+    $("#deadline-form").val("December 31, " + new Date().getFullYear());
+  }
 
   fields.forEach(function (field) {
     listen($(field[0]), $(field[1]), field[2], field[0] === "#deadline-form");

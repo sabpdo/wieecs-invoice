@@ -1,6 +1,9 @@
 <html>
   <head>
-    <title>MIT Women in EECS 2025</title>
+    <title>MIT Women in EECS <script>document.write(new Date().getFullYear())</script></title>
+    <script>
+      document.title = "MIT Women in EECS " + new Date().getFullYear();
+    </script>
     <link
       href="https://fonts.googleapis.com/css?family=Karla"
       rel="stylesheet"
@@ -22,7 +25,7 @@
       <div id="editor-cont">
         <div class="col">
           Invoice #:
-          <input type="text" id="invoice-num-form" value="25xx" /><br />
+          <input type="text" id="invoice-num-form" value="" /><br />
           PO #:
           <input type="text" id="po-num-form" /><br />
           Tier:
@@ -34,7 +37,7 @@
             <option value="Custom">Custom</option></select
           ><br />
           Deadline:
-          <input type="text" id="deadline-form" value="August 4, 2025" /><br />
+          <input type="text" id="deadline-form" value="" /><br />
           Company name: <input type="text" id="company-name-form" /><br />
           Company rep name: <input type="text" id="company-rep-form" /><br />
           Company address: <input type="text" id="company-addr1-form" /><br />
