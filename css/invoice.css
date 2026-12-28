@@ -340,3 +340,11 @@
     bottom: 0;
   }
 }
+@media screen and (max-width: 700px) {
+  #editor { margin: 10px; width: auto; box-sizing: border-box; }
+  .col { display: block; width: auto; padding-right: 0; margin-bottom: 12px; }
+  .col input, .col select { max-width: 100%; box-sizing: border-box; }
+  #jsontextarea { min-width: 0; width: 100%; box-sizing: border-box; }
+  #editor p { float: none; }
+  #editor footer button { float: none; margin: 10px 0; }
+}
