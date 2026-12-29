@@ -192,13 +192,10 @@ function generateJSON() {
     } else if (perk[0] == "ITEMPRICE") {
       for (var v = 0; v < data.items.length; v++) {
         if (data.items[v].key === perk[2]) {
-          if ($("#perk-" + perk[1] + "-form").val() !== "0") {
-            data.items[v].cost = $("#perk-" + perk[1] + "-form").val();
-          } else if (index !== undefined && perk[index] !== "") {
-            data.items[v].cost = perk[index];
-          } else {
-            data.items[v].cost = 0;
-          }
+          // The Cost field is the source of truth (choosing a tier fills
+          // it in), so the invoice total always matches what's shown.
+          data.items[v].cost =
+            parseFloat($("#perk-" + perk[1] + "-form").val()) || 0;
         }
       }
     } else if (perk[0] == "SUBITEM") {
@@ -287,7 +284,7 @@ function listen(formElement, invoiceElement, defaultVal, change) {
           }
         });
       } else if (formElement.attr("id") === "company-name-form") {
-        data.companyName = val.replace(new RegExp(" ", "g"), "-");
+        data.companyName = val;
       } else if (formElement.attr("id") === "company-addr1-form") {
         data.companyAddress = val;
       } else if (formElement.attr("id") === "company-addr2-form") {
@@ -322,17 +319,33 @@ function getPerksForTier(tier) {
   // TYPE,SHORTNAME,PARENT,DEFAULT,Bronze,Silver,Gold,Platinum,Diamond
   var index = tiers[tier];
   var tierPerks = [];
+  if (index === undefined) return tierPerks;
   perks.forEach(function (perk) {
-    if (perk[0] === "SUBITEM" && perk[index].includes("Y")) {
+    if (perk[0] === "SUBITEM" && perk[index] && perk[index].includes("Y")) {
       tierPerks.push(perk[1]);
     }
   });
   return tierPerks;
 }
 
+function tierPrice(tier) {
+  var index = tiers[tier];
+  if (index === undefined) return null;
+  for (var i = 0; i < perks.length; i++) {
+    if (perks[i][0] === "ITEMPRICE") return perks[i][index];
+  }
+  return null;
+}
+
 function updatePerks(tierFormElement) {
   var val = tierFormElement.val();
   var checked = getPerksForTier(val); // Use the first character of the tier to get perks
+  if (val && val !== "Custom") {
+    // Choosing a tier adds the sponsor item at that tier's price.
+    $("#perk-sponsor-form").prop("checked", true);
+    var price = tierPrice(val);
+    if (price !== null) $("#perk-sponsor-price-form").val(price);
+  }
   if (checked && val !== "Custom") {
     perks.forEach(function (perk) {
       if (perk[0] === "SUBITEM") {
@@ -384,13 +397,31 @@ $(document).ready(function () {
     updatePerks($("#tier-form"));
   });
 
+  // Keep the invoice total in sync when Cost is edited by hand.
+  $("#perk-sponsor-price-form").on("input change", function () {
+    generateJSON();
+  });
+
   $("#pdf-button").click(function () {
     const data = generateJSON();
-    // Return data as minified JSON
-    const mywindow = window.open(
-      "generate.html?data=" + encodeURIComponent(JSON.stringify(data)),
-      "Print",
-      "height=600,width=800"
+    const total = data.items.reduce(
+      (sum, item) => sum + (parseFloat(item.cost) || 0),
+      0
     );
+    if (!data.items.length || total <= 0) {
+      alert(
+        "Add a sponsorship tier (or check the sponsor item) with a cost above $0 before generating the invoice."
+      );
+      return;
+    }
+    // Keep sponsor details out of the URL: hand the data over via
+    // localStorage (same origin) instead of a ?data= query string.
+    try {
+      localStorage.setItem("wieecs-invoice-data", JSON.stringify(data));
+    } catch (e) {
+      alert("Could not save the invoice data in this browser.");
+      return;
+    }
+    window.open("generate.html", "Print", "height=600,width=800");
   });
 });

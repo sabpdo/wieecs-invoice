@@ -20,7 +20,22 @@ function getUrlParam(parameter, defaultvalue) {
 /* ---------------- MAIN ------------------------------- */
 window.onload = function () {
   document.date += $("wieecs-year").val();
-  data = JSON.parse(decodeURIComponent(getUrlParam("data")));
+  // Sponsor details are handed over via localStorage, never the URL.
+  // Fall back to a legacy ?data= link once, then strip it from the URL.
+  var stored = null;
+  try {
+    stored = localStorage.getItem("wieecs-invoice-data");
+  } catch (e) {}
+  if (stored) {
+    data = JSON.parse(stored);
+  } else if (getUrlParam("data")) {
+    data = JSON.parse(decodeURIComponent(getUrlParam("data")));
+  } else {
+    data = { items: [] };
+  }
+  if (window.location.search) {
+    history.replaceState(null, "", window.location.pathname);
+  }
   $("#invoice-space").height($("#editor").height() + 20); //add extra space for the editor div
   $(window).resize(function () {
     $("#invoice-space").height($("#editor").height() + 20);
@@ -29,14 +44,14 @@ window.onload = function () {
     window.print();
   });
   $("#json-button").click(function () {
-    var dataStr = "data:text/json;charset=utf-8," + getUrlParam("data");
+    var dataStr =
+      "data:text/json;charset=utf-8," +
+      encodeURIComponent(JSON.stringify(data));
     var dlAnchorElem = document.getElementById("downloadAnchorElem");
     dlAnchorElem.setAttribute("href", dataStr);
     dlAnchorElem.setAttribute("download", document.title + ".json");
     dlAnchorElem.click();
   });
-  console.log("ur mom");
-  console.log(data);
   $(".tier").text(data.tier);
   $(".company-name").text(data.companyName);
   $(".company-rep").text(data.companyRep);
