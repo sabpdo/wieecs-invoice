@@ -403,6 +403,22 @@ $(document).ready(function () {
   });
 
   $("#pdf-button").click(function () {
+    var missing = $("#editor [required]").filter(function () {
+      return !String($(this).val() || "").trim();
+    });
+    if (missing.length) {
+      var names = missing
+        .map(function () {
+          return $('label[for="' + this.id + '"]')
+            .text()
+            .replace(/[:*\s]+$/, "")
+            .trim();
+        })
+        .get();
+      alert("Please fill in the required fields: " + names.join(", ") + ".");
+      missing.first().focus();
+      return;
+    }
     const data = generateJSON();
     const total = data.items.reduce(
       (sum, item) => sum + (parseFloat(item.cost) || 0),

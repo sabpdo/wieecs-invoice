@@ -24,26 +24,48 @@
 
   <body>
     <div id="editor">
+      <h1 class="editor-title">WiEECS Invoice</h1>
+      <p class="required-note">Fields marked * are required.</p>
       <div id="editor-cont">
         <div class="col">
-          Invoice #:
-          <input type="text" id="invoice-num-form" value="" /><br />
-          PO #:
-          <input type="text" id="po-num-form" /><br />
-          Tier:
-          <select id="tier-form">
-            <option value=""></option>
-            <option value="Gold">Gold</option>
-            <option value="Silver">Silver</option>
-            <option value="Bronze">Bronze</option>
-            <option value="Custom">Custom</option></select
-          ><br />
-          Deadline:
-          <input type="text" id="deadline-form" value="" /><br />
-          Company name: <input type="text" id="company-name-form" /><br />
-          Company rep name: <input type="text" id="company-rep-form" /><br />
-          Company address: <input type="text" id="company-addr1-form" /><br />
-          Company rep email: <input type="text" id="company-addr2-form" /><br />
+          <div class="field">
+            <label for="invoice-num-form">Invoice #: *</label>
+            <input type="text" id="invoice-num-form" value="" required aria-required="true" />
+          </div>
+          <div class="field">
+            <label for="po-num-form">PO #:</label>
+            <input type="text" id="po-num-form" />
+          </div>
+          <div class="field">
+            <label for="tier-form">Tier: *</label>
+            <select id="tier-form" required aria-required="true">
+              <option value=""></option>
+              <option value="Gold">Gold</option>
+              <option value="Silver">Silver</option>
+              <option value="Bronze">Bronze</option>
+              <option value="Custom">Custom</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="deadline-form">Deadline: *</label>
+            <input type="text" id="deadline-form" value="" required aria-required="true" />
+          </div>
+          <div class="field">
+            <label for="company-name-form">Company name: *</label>
+            <input type="text" id="company-name-form" required aria-required="true" />
+          </div>
+          <div class="field">
+            <label for="company-rep-form">Company rep name: *</label>
+            <input type="text" id="company-rep-form" required aria-required="true" />
+          </div>
+          <div class="field">
+            <label for="company-addr1-form">Company address: *</label>
+            <input type="text" id="company-addr1-form" required aria-required="true" />
+          </div>
+          <div class="field">
+            <label for="company-addr2-form">Company rep email: *</label>
+            <input type="text" id="company-addr2-form" required aria-required="true" />
+          </div>
 
           <div id="perks1"></div>
         </div>
@@ -52,9 +74,7 @@
         <textarea class="col" id="jsontextarea" style="display: none"></textarea>
       </div>
       <footer>
-        <p>
-          Don't forget to upload to save both JSON and PDF to the Google Drive
-        </p>
+        <p>Save the JSON and PDF to Google Drive.</p>
         <button id="pdf-button">Generate PDF</button>
       </footer>
     </div>

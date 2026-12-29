@@ -44,7 +44,63 @@
     background-color: white;
   }
 
+  #editor .editor-title {
+    font-family: "Heading", sans-serif;
+    font-size: 28px;
+    margin: 4px 0 4px;
+  }
+
+  #editor .required-note {
+    float: none;
+    margin: 0 0 16px;
+    color: #555;
+  }
+
+  #editor-cont {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px 32px;
+    align-items: flex-start;
+  }
+
+  #editor .col {
+    width: auto;
+    padding-right: 0;
+    flex: 1 1 220px;
+    line-height: 1.9;
+  }
+
+  #editor .col:first-child {
+    flex: 2 1 360px;
+  }
+
+  #editor .field {
+    display: grid;
+    grid-template-columns: 160px minmax(0, 1fr);
+    align-items: center;
+    gap: 8px 12px;
+    margin-bottom: 10px;
+  }
+
+  #editor .field label {
+    text-align: right;
+  }
+
+  #editor .field input,
+  #editor .field select {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 4px 6px;
+  }
+
   #editor footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 16px;
+    margin-top: 20px;
+    padding: 8px 16px;
     border: 1px solid black;
   }
   #editor footer button {
@@ -346,5 +402,7 @@
   .col input, .col select { max-width: 100%; box-sizing: border-box; }
   #jsontextarea { min-width: 0; width: 100%; box-sizing: border-box; }
   #editor p { float: none; }
+  #editor .field { grid-template-columns: 148px minmax(0, 1fr); }
+  #editor .field label { white-space: nowrap; }
   #editor footer button { float: none; margin: 10px 0; }
 }
