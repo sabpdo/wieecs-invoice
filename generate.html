@@ -5,17 +5,16 @@
   <script>
     document.title = "MIT Women in EECS " + new Date().getFullYear() + " Sponsorship Invoice";
   </script>
-  <link href="https://fonts.googleapis.com/css?family=Karla" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css?family=Quicksand" rel="stylesheet">
+  <link rel="preload" href="fonts/Karla-Regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="fonts/Quicksand-Regular.otf" as="font" type="font/otf" crossorigin>
   <link rel="stylesheet" href="css/jquery-ui.min.css">
   <link rel="stylesheet" href="css/invoice.css">
-  <script src="js/jquery-2.2.4.min.js"></script>
-  <script src="js/jquery-ui.min.js"></script>
-  <script src="js/moment.min.js"></script>
-  <script src="js/perks.js"></script>
+  <script defer src="js/jquery-2.2.4.min.js"></script>
+  <script defer src="js/jquery-ui.min.js"></script>
+  <script defer src="js/perks.js"></script>
   <script>
     // Update all year references dynamically
-    $(document).ready(function() {
+    document.addEventListener("DOMContentLoaded", function() {
       var currentYear = new Date().getFullYear();
       // Update year span
       $(".year").text(currentYear);
@@ -152,7 +151,7 @@
     <div class="black-bars bottom">&nbsp;</div>
   </div>
 
-  <script src="js/generatePDF.js"></script>
+  <script defer src="js/generatePDF.js"></script>
 </body>
 
 </html>

@@ -390,7 +390,7 @@ $(document).ready(function () {
     listenCheckbox($("#perk-" + item[1] + "-form"), $(".perk-" + item[1]));
   });
 
-  var date = moment().format("MMMM D, YYYY");
+  var date = new Date().toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
   $(".date").text(date);
 
   $("#tier-form").on("input", function (e) {

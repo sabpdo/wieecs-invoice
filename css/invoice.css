@@ -2,18 +2,21 @@
   font-family: "Heading";
   letter-spacing: 0.1em;
   src: url("../fonts/Quicksand-Regular.otf") format("opentype");
+  font-display: swap;
 }
 
 @font-face {
   font-family: "BodyFont";
   font-weight: regular;
   src: url("../fonts/Karla-Regular.ttf") format("truetype");
+  font-display: swap;
 }
 
 @font-face {
   font-family: "BigHeading";
   letter-spacing: 0.15em;
   src: url("../fonts/Quicksand-Bold.otf") format("opentype");
+  font-display: swap;
 }
 
 @media all {

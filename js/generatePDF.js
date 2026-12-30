@@ -60,7 +60,7 @@ window.onload = function () {
   $(".deadline").text(data.deadline);
   $(".invoice-num").text(data.invoiceNum);
   $(".po-num").text(data.poNum);
-  var date = moment().format("MMMM D, YYYY");
+  var date = new Date().toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
   $(".date").text(date);
   document.title =
     data.invoiceNum + "_" + data.tier + "_" + data.companyName + "-WiEECS";
